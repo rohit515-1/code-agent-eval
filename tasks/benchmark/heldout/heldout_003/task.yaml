@@ -1,0 +1,22 @@
+id: heldout_003
+language: python
+difficulty: easy
+category: bug_fix
+description: |
+  The `factorial` function in src/math_utils.py returns the wrong result: it
+  omits the final multiplication because its loop range stops one short. Fix
+  the off-by-one error so all tests in tests/ pass.
+
+repository:
+  path: repository/
+
+tests:
+  command: pytest -q
+  path: tests/
+
+timeout_seconds: 60
+
+metadata:
+  bug_type: off_by_one_error
+  expected_files:
+    - src/math_utils.py

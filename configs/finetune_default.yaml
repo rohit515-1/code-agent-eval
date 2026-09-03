@@ -1,0 +1,56 @@
+# Default fine-tuning configuration.
+#
+# Everything the finetune pipeline needs is here so nothing is hard-coded.
+# Override by passing --config <path> to any `codeagent finetune` command,
+# or copy this file and edit it.
+#
+# The default model is a small, ungated code model that can be downloaded and
+# LoRA-fine-tuned on CPU for a real (if slow) pipeline run. For an instant
+# smoke test with no meaningful download, use configs/finetune_tiny.yaml.
+
+model:
+  # Any causal-LM checkpoint on the Hugging Face Hub (or a local path).
+  # codegen-350M-mono is a code-generation model, ungated, ~700MB.
+  name: "Salesforce/codegen-350M-mono"
+  # Max sequence length for tokenization. Kept modest so CPU runs stay cheap.
+  max_seq_length: 1024
+  # trust_remote_code is off by default; only enable for models that need it.
+  trust_remote_code: false
+
+# LoRA / PEFT adapter configuration.
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  # Target modules differ per architecture. Leave empty to let the pipeline
+  # auto-pick sensible defaults for the model's attention/proj layers; or set
+  # explicitly, e.g. ["q_proj", "v_proj"] for many decoder models, or
+  # ["qkv_proj"] / ["c_attn"] for GPT-2-style models.
+  target_modules: []
+
+# Training hyperparameters. Defaults here are CPU-SAFE (tiny) so the pipeline
+# can be verified end to end without a GPU. See README "Fine-tuning" for what
+# a real GPU run should use.
+training:
+  output_dir: "checkpoints"
+  num_train_epochs: 1
+  # Cap total optimizer steps for CPU pipeline verification. Set to null (or
+  # remove) to train over the full dataset for the given number of epochs.
+  max_steps: 5
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0002
+  warmup_steps: 0
+  weight_decay: 0.0
+  logging_steps: 1
+  save_steps: 5
+  # Force CPU even if a GPU is visible (useful for reproducible pipeline tests).
+  # Set to false to use CUDA when available.
+  force_cpu: true
+  seed: 42
+
+# Train/val split ratios used by `finetune prepare` (reuses the dataset
+# builder's split logic; held-out is evaluated separately via real tasks).
+split:
+  train: 0.85
+  val: 0.15

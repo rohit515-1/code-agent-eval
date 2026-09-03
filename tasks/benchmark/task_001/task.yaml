@@ -1,0 +1,22 @@
+id: task_001
+language: python
+difficulty: easy
+category: bug_fix
+description: |
+  The `add` function in src/calc.py is supposed to return the sum of two
+  numbers, but a test regression shows it returning the wrong value.
+  Identify the bug and fix it so all tests in tests/ pass.
+
+repository:
+  path: repository/
+
+tests:
+  command: pytest -q
+  path: tests/
+
+timeout_seconds: 60
+
+metadata:
+  bug_type: arithmetic_logic_error
+  expected_files:
+    - src/calc.py

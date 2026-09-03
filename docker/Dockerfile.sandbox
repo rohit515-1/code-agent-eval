@@ -1,0 +1,27 @@
+# Base image for DockerSandbox: Python 3.11 + pytest, nothing else.
+#
+# Each task run gets its own throwaway container built from this image.
+# The task repository is copied in at container-create time (not baked into
+# the image), so this image is task-agnostic and built once.
+#
+# Build it (the DockerSandbox will also build it on demand if missing):
+#   docker build -f docker/Dockerfile.sandbox -t codeagent-sandbox:latest docker/
+FROM python:3.11-slim
+
+# pytest is the only test runner the harness knows how to parse (JUnit XML).
+# Pin nothing exotic; a recent pytest is enough.
+RUN pip install --no-cache-dir "pytest>=8.0"
+
+# Unbuffered output so captured stdout/stderr isn't lost if a container is
+# killed at the timeout boundary.
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Work inside a predictable, non-root-owned directory. The repository is
+# copied to /workspace/repo by the sandbox at create() time.
+WORKDIR /workspace/repo
+
+# Sleep as PID 1 so the container stays alive while the sandbox runs one or
+# more `docker exec` commands against it, then is destroyed in cleanup().
+# The sandbox enforces the real per-command timeout on the host side.
+CMD ["sleep", "infinity"]

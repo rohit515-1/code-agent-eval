@@ -1,0 +1,23 @@
+id: task_002
+language: python
+difficulty: medium
+category: bug_fix
+description: |
+  `is_balanced` in src/parens.py should return False (not crash) for
+  malformed input like ")(" or a lone closing bracket. Currently it
+  raises an IndexError because it pops from an empty stack. Fix the
+  edge case so all tests in tests/ pass.
+
+repository:
+  path: repository/
+
+tests:
+  command: pytest -q
+  path: tests/
+
+timeout_seconds: 60
+
+metadata:
+  bug_type: edge_case_failure
+  expected_files:
+    - src/parens.py

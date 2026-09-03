@@ -1,0 +1,10 @@
+# Normalize line endings: store text as LF in the repo, check out native.
+# Keeps diffs clean across Windows/macOS/Linux contributors.
+* text=auto eol=lf
+
+# Explicitly binary (never diff/normalize) — none currently, but declare the
+# common ones so future assets don't get corrupted by EOL rewriting.
+*.png binary
+*.jpg binary
+*.gz binary
+*.safetensors binary

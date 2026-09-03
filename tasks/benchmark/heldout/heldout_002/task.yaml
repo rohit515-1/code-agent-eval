@@ -1,0 +1,22 @@
+id: heldout_002
+language: python
+difficulty: easy
+category: bug_fix
+description: |
+  The `max_of` function in src/lists.py should return the largest element of a
+  list, but it returns the first element instead. Fix it so all tests in tests/
+  pass.
+
+repository:
+  path: repository/
+
+tests:
+  command: pytest -q
+  path: tests/
+
+timeout_seconds: 60
+
+metadata:
+  bug_type: logic_error
+  expected_files:
+    - src/lists.py

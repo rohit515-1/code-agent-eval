@@ -1,0 +1,5 @@
+{
+  "author": "codeagent-eval benchmark",
+  "created": "2026-08-19",
+  "notes": "Held-out task (string reversal). Not used in any training data; exists for honest base-vs-finetuned comparison."
+}

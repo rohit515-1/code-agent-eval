@@ -1,0 +1,22 @@
+id: heldout_001
+language: python
+difficulty: easy
+category: bug_fix
+description: |
+  The `reverse_string` function in src/strings.py is supposed to return its
+  input reversed, but it returns the string unchanged. Fix it so all tests in
+  tests/ pass.
+
+repository:
+  path: repository/
+
+tests:
+  command: pytest -q
+  path: tests/
+
+timeout_seconds: 60
+
+metadata:
+  bug_type: logic_error
+  expected_files:
+    - src/strings.py

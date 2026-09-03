@@ -1,0 +1,37 @@
+# Tiny fine-tuning configuration for instant CPU pipeline smoke tests.
+#
+# Uses sshleifer/tiny-gpt2 (~2MB, ungated) so the full prepare -> train ->
+# evaluate loop can run in seconds on CPU without a meaningful download. The
+# resulting model is NOT useful for real code generation - this config exists
+# only to prove the pipeline wiring works. For a real run, use
+# configs/finetune_default.yaml (or your own config).
+
+model:
+  name: "sshleifer/tiny-gpt2"
+  max_seq_length: 256
+  trust_remote_code: false
+
+lora:
+  r: 4
+  alpha: 8
+  dropout: 0.0
+  # tiny-gpt2 is GPT-2 architecture: attention proj is the fused "c_attn".
+  target_modules: ["c_attn"]
+
+training:
+  output_dir: "checkpoints"
+  num_train_epochs: 1
+  max_steps: 2
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0005
+  warmup_steps: 0
+  weight_decay: 0.0
+  logging_steps: 1
+  save_steps: 2
+  force_cpu: true
+  seed: 42
+
+split:
+  train: 0.75
+  val: 0.25
